@@ -1,0 +1,1030 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Planora - Plan better. Work smarter.">
+
+    <title>Planora | Project Management</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ============================= -->
+    <!-- AUTHENTICATION SECTION -->
+    <!-- ============================= -->
+
+    <main id="auth-section" class="auth-container">
+
+        <section class="auth-brand">
+
+            <img
+                src="assets/planora-logo.png"
+                alt="Planora - Plan better. Work smarter."
+                class="auth-logo"
+            >
+
+            <div class="brand-message">
+                <h2>Great work starts<br>with a better plan.</h2>
+
+                <p>
+                    Bring your team, projects and ideas together in one place.
+                </p>
+            </div>
+
+        </section>
+
+
+        <section class="auth-form-section">
+
+            <div class="auth-card">
+
+                <div class="auth-heading">
+                    <span class="eyebrow">YOUR WORKSPACE</span>
+
+                    <h2>Welcome to Planora</h2>
+
+                    <p>Sign in to continue managing your work.</p>
+                </div>
+
+
+                <div class="auth-tabs">
+
+                    <button type="button" id="login-tab" class="auth-tab active">
+                        Login
+                    </button>
+
+                    <button type="button" id="register-tab" class="auth-tab">
+                        Create account
+                    </button>
+
+                </div>
+
+
+                <!-- LOGIN FORM -->
+
+                <form id="login-form">
+
+                    <label for="login-email">Email address</label>
+
+                    <input
+                        type="email"
+                        id="login-email"
+                        placeholder="you@example.com"
+                        required
+                    >
+
+                    <label for="login-password">Password</label>
+
+                    <input
+                        type="password"
+                        id="login-password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button type="submit" class="primary-btn">
+                        Sign in
+                    </button>
+
+                    <p class="form-switch">
+                        New to Planora?
+
+                        <button type="button" id="show-register">
+                            Create an account
+                        </button>
+                    </p>
+
+                </form>
+
+
+                <!-- REGISTER FORM -->
+
+                <form id="register-form" class="hidden">
+
+                    <label for="register-name">Full name</label>
+
+                    <input
+                        type="text"
+                        id="register-name"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                    <label for="register-email">Email address</label>
+
+                    <input
+                        type="email"
+                        id="register-email"
+                        placeholder="you@example.com"
+                        required
+                    >
+
+                    <label for="register-password">Password</label>
+
+                    <input
+                        type="password"
+                        id="register-password"
+                        placeholder="At least 6 characters"
+                        minlength="6"
+                        required
+                    >
+
+                    <button type="submit" class="primary-btn">
+                        Create account
+                    </button>
+
+                    <p class="form-switch">
+                        Already have an account?
+
+                        <button type="button" id="show-login">
+                            Sign in
+                        </button>
+                    </p>
+
+                </form>
+
+
+                <p id="auth-message" class="auth-message"></p>
+
+            </div>
+
+            <p class="auth-footer">
+                © 2026 Planora. Built for better teamwork.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ============================= -->
+    <!-- DASHBOARD SECTION -->
+    <!-- ============================= -->
+
+    <main id="dashboard-section" class="dashboard-container hidden">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <img
+                    src="assets/planora-logo.png"
+                    alt="Planora"
+                    class="sidebar-logo"
+                >
+
+            </div>
+
+            <p class="sidebar-label">WORKSPACE</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="#" class="nav-link active" data-page="overview">
+                    Overview
+                </a>
+
+                <a href="#" class="nav-link" data-page="projects">
+                    My Projects
+                </a>
+
+                <a href="#" class="nav-link" data-page="tasks">
+                    My Tasks
+                </a>
+
+            </nav>
+
+
+        </aside>
+
+
+        <!-- MAIN DASHBOARD CONTENT -->
+
+        <section class="dashboard-main">
+
+            <!-- DASHBOARD HEADER -->
+            
+<header class="dashboard-header">
+
+    <div>
+        <span class="eyebrow">YOUR WORKSPACE</span>
+        <h1 id="page-title">Overview</h1>
+    </div>
+
+    <div class="header-user">
+
+        <div class="notification-wrapper">
+
+            <button
+                type="button"
+                id="notification-bell"
+                class="notification-bell"
+                aria-label="Notifications"
+            >
+                <svg
+    class="notification-bell-icon"
+    viewBox="0 0 24 24"
+    width="21"
+    height="21"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+>
+    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+    <path d="M10 21h4"></path>
+</svg>
+                <span id="notification-count" class="notification-count hidden">0</span>
+            </button>
+
+            <div id="notification-panel" class="notification-panel hidden">
+
+                <div class="notification-panel-header">
+                    <div>
+                        <h3>Notifications</h3>
+                        <p id="notification-subtitle">Stay updated with your team.</p>
+                    </div>
+                </div>
+
+                <div id="notifications-list" class="notifications-list">
+                    <p class="empty-state">No notifications yet.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <span id="header-user-name">Welcome!</span>
+
+    </div>
+
+</header>
+
+            <!-- PAGE CONTENT -->
+
+            <div id="dashboard-content">
+
+
+                <!-- ============================= -->
+                <!-- OVERVIEW PAGE -->
+                <!-- ============================= -->
+
+                <section id="overview-page">
+
+                    <div class="welcome-section">
+
+                        <h2>Let's make today productive.</h2>
+
+                        <p>
+                            Your projects and tasks will appear here.
+                        </p>
+
+                    </div>
+
+
+                    <!-- DASHBOARD STATISTICS -->
+
+                    <div class="dashboard-stats">
+
+                        <article class="stat-card">
+
+                            <span>Total Projects</span>
+                            <strong id="total-projects">0</strong>
+
+                        </article>
+
+                        <article class="stat-card">
+
+                            <span>Total Tasks</span>
+                            <strong id="total-tasks">0</strong>
+
+                        </article>
+
+                        <article class="stat-card">
+
+                            <span>Completed Tasks</span>
+                            <strong id="completed-tasks">0</strong>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- RECENT PROJECTS -->
+
+                    <section class="projects-section">
+
+                        <div class="section-heading">
+
+                            <div>
+                                <h2>Your Projects</h2>
+
+                                <p>
+                                    Keep track of your team's progress.
+                                </p>
+                            </div>
+
+                            <button id="create-project-btn" class="primary-btn">
+                                + New Project
+                            </button>
+
+                        </div>
+
+                        <div id="projects-list" class="projects-grid">
+
+                            <p class="empty-state">
+                                Your projects will appear here.
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                </section>
+
+
+                <!-- ============================= -->
+                <!-- MY PROJECTS PAGE -->
+                <!-- ============================= -->
+
+                <section id="projects-page" class="hidden">
+
+                    <div class="welcome-section">
+
+                        <h2>Manage your projects.</h2>
+
+                        <p>
+                            All your team's projects, organized in one place.
+                        </p>
+
+                    </div>
+
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h2>All Projects</h2>
+
+                            <p>
+                                View and manage your workspace projects.
+                            </p>
+                        </div>
+
+                        <button
+                            id="projects-create-btn"
+                            class="primary-btn"
+                        >
+                            + New Project
+                        </button>
+
+                    </div>
+
+
+                    <div id="all-projects-list" class="projects-grid">
+
+                        <p class="empty-state">
+                            Your projects will appear here.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ============================= -->
+                <!-- PROJECT WORKSPACE PAGE -->
+                <!-- ============================= -->
+
+                <section id="project-details-page" class="hidden">
+
+                    <button
+                        type="button"
+                        id="back-to-projects"
+                        class="cancel-btn"
+                    >
+                        &larr; Back to Projects
+                    </button>
+
+
+                    <!-- PROJECT INFORMATION -->
+
+                    <div class="project-workspace-header">
+
+                        <div>
+                            <span class="eyebrow">PROJECT WORKSPACE</span>
+
+                            <h2 id="workspace-project-name">
+                                Project Name
+                            </h2>
+
+                            <p id="workspace-project-description">
+                                Project description will appear here.
+                            </p>
+                        </div>
+
+                        <span
+                            id="workspace-project-status"
+                            class="project-status"
+                        >
+                            Active
+                        </span>
+
+                    </div>
+                    <!-- TEAM MEMBERS -->
+
+                    <div class="project-team-section">
+
+                    <div>
+                    <h3>Team Members</h3>
+                    <p>People working on this project.</p>
+                    </div>
+
+                     <div id="project-members-list" class="project-members-list">
+                    <!-- Team members will appear here -->
+                    </div>
+
+                <button
+                type="button"
+                id="add-member-btn"
+                class="cancel-btn"
+                 >
+                 + Add Member
+                </button>
+                <p id="team-success-message" class="auth-message"></p>
+                </div>
+
+                    <!-- TASK BOARD HEADER -->
+
+                    <div class="task-board-header">
+
+                        <div>
+                            <h2>Project Board</h2>
+
+                            <p>
+                                Organize tasks and track your team's progress.
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="create-task-btn"
+                            class="primary-btn"
+                        >
+                            + Add Task
+                        </button>
+
+                    </div>
+
+
+                    <!-- TASK BOARD -->
+
+                    <div class="task-board">
+
+
+                        <!-- TO DO COLUMN -->
+
+                        <div class="task-column">
+
+                            <div class="task-column-heading">
+
+                                <h3>To Do</h3>
+
+                                <span id="todo-count">0</span>
+
+                            </div>
+
+                            <div id="todo-tasks" class="task-list">
+
+                                <p class="empty-state">
+                                    No tasks yet.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- IN PROGRESS COLUMN -->
+
+                        <div class="task-column">
+
+                            <div class="task-column-heading">
+
+                                <h3>In Progress</h3>
+
+                                <span id="progress-count">0</span>
+
+                            </div>
+
+                            <div id="progress-tasks" class="task-list">
+
+                                <p class="empty-state">
+                                    No tasks yet.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- DONE COLUMN -->
+
+                        <div class="task-column">
+
+                            <div class="task-column-heading">
+
+                                <h3>Done</h3>
+
+                                <span id="done-count">0</span>
+
+                            </div>
+
+                            <div id="done-tasks" class="task-list">
+
+                                <p class="empty-state">
+                                    No tasks yet.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                
+                </section>
+
+
+                <!-- ============================= -->
+                <!-- MY TASKS PAGE -->
+                <!-- ============================= -->
+
+                <section id="my-tasks-page" class="hidden">
+
+                    <div class="welcome-section">
+
+                        <h2>Your tasks, all in one place.</h2>
+
+                        <p>
+                            Track the tasks assigned to you and the tasks you created.
+                        </p>
+
+                    </div>
+
+                    <div class="task-board">
+
+                        <!-- TO DO -->
+
+                        <div class="task-column">
+
+                            <div class="task-column-heading">
+                                <h3>To Do</h3>
+                                <span id="my-todo-count">0</span>
+                            </div>
+
+                            <div id="my-todo-tasks" class="task-list">
+                                <p class="empty-state">No tasks yet.</p>
+                            </div>
+
+                        </div>
+
+
+                        <!-- IN PROGRESS -->
+
+                        <div class="task-column">
+
+                            <div class="task-column-heading">
+                                <h3>In Progress</h3>
+                                <span id="my-progress-count">0</span>
+                            </div>
+
+                            <div id="my-progress-tasks" class="task-list">
+                                <p class="empty-state">No tasks yet.</p>
+                            </div>
+
+                        </div>
+
+
+                        <!-- DONE -->
+
+                        <div class="task-column">
+
+                            <div class="task-column-heading">
+                                <h3>Done</h3>
+                                <span id="my-done-count">0</span>
+                            </div>
+
+                            <div id="my-done-tasks" class="task-list">
+                                <p class="empty-state">No tasks yet.</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+            </div>
+
+        </section>
+            
+<!-- SIDEBAR PROFILE -->
+
+<div class="sidebar-bottom">
+
+    <div class="profile-summary">
+
+        <div class="profile-avatar" id="sidebar-avatar">
+            P
+        </div>
+
+        <div>
+            <strong id="sidebar-name">User</strong>
+            <span>Planora Member</span>
+        </div>
+
+    </div>
+
+    <button id="logout-btn" class="logout-btn">
+        Log out
+    </button>
+
+</div>
+
+
+        <!-- ============================= -->
+        <!-- TASK COMMENTS MODAL -->
+        <!-- ============================= -->
+
+<div id="comments-modal" class="modal-overlay hidden">
+
+    <div class="comments-modal">
+
+        <div class="comments-modal-header">
+
+            <div>
+                <span class="eyebrow">TASK DISCUSSION</span>
+                <h2 id="comments-task-title">Task Comments</h2>
+                <p>Share updates and discuss this task with your team.</p>
+            </div>
+
+            <button
+                type="button"
+                id="close-comments-modal"
+                class="modal-close-btn"
+            >
+                &times;
+            </button>
+
+        </div>
+
+        <div id="comments-list" class="comments-list">
+            <p class="empty-state">Loading comments...</p>
+        </div>
+
+        <form id="comment-form">
+
+            <textarea
+                id="comment-message"
+                placeholder="Write your comment..."
+                rows="3"
+                required
+            ></textarea>
+
+            <button type="submit" class="primary-btn">
+                Send Comment
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+<!-- DELETE COMMENT CONFIRMATION -->
+
+<div id="delete-confirm-modal" class="modal-overlay hidden">
+
+    <div class="delete-confirm-box">
+
+        <div class="delete-confirm-icon">!</div>
+
+        <h2>Delete comment?</h2>
+
+        <p>
+            Are you sure you want to delete this comment?
+            This action cannot be undone.
+        </p>
+
+        <div class="delete-confirm-actions">
+
+            <button type="button" id="cancel-delete-comment">
+                Cancel
+            </button>
+
+            <button type="button" id="confirm-delete-comment">
+                Delete Comment
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- DELETE TASK CONFIRMATION -->
+
+<div id="delete-task-confirm-modal" class="modal-overlay hidden">
+
+    <div class="delete-confirm-box">
+
+        <div class="delete-confirm-icon">!</div>
+
+        <h2>Delete task?</h2>
+
+        <p>
+            Are you sure you want to delete this task?
+            This action cannot be undone.
+        </p>
+
+        <div class="delete-confirm-actions">
+
+            <button type="button" id="cancel-delete-task">
+                Cancel
+            </button>
+
+            <button type="button" id="confirm-delete-task">
+                Delete Task
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+    </main>
+
+
+    <!-- ============================= -->
+    <!-- CREATE PROJECT MODAL -->
+    <!-- ============================= -->
+
+    <div id="project-modal" class="modal-overlay hidden">
+
+        <div class="project-modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <span class="eyebrow">WORKSPACE</span>
+
+                    <h2>Create a New Project</h2>
+
+                    <p>
+                        Give your team a space to plan and collaborate.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="close-project-modal"
+                    class="modal-close"
+                >
+                    &times;
+                </button>
+
+            </div>
+
+
+            <!-- PROJECT FORM -->
+
+            <form id="project-form">
+
+                <label for="project-name">
+                    Project Name
+                </label>
+
+                <input
+                    type="text"
+                    id="project-name"
+                    placeholder="e.g. Website Development"
+                    required
+                    maxlength="100"
+                >
+
+                <label for="project-description">
+                    Description
+                </label>
+
+                <textarea
+                    id="project-description"
+                    placeholder="What is this project about?"
+                    rows="4"
+                    maxlength="500"
+                ></textarea>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        id="cancel-project"
+                        class="cancel-btn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="save-project"
+                        class="primary-btn"
+                    >
+                        Create Project
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- ============================= -->
+    <!-- CREATE TASK MODAL -->
+    <!-- ============================= -->
+
+    <div id="task-modal" class="modal-overlay hidden">
+
+        <div class="task-modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <span class="eyebrow">PROJECT WORKSPACE</span>
+                    <h2>Create a New Task</h2>
+                    <p>Add a task and keep your project moving forward.</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="close-task-modal"
+                    class="modal-close"
+                >
+                    &times;
+                </button>
+
+            </div>
+
+            <form id="task-form">
+
+                <label for="task-title">Task Title</label>
+
+                <input
+                    type="text"
+                    id="task-title"
+                    placeholder="e.g. Design homepage"
+                    maxlength="150"
+                    required
+                >
+
+                <label for="task-description">Description</label>
+
+                <textarea
+                    id="task-description"
+                    placeholder="Describe what needs to be done..."
+                    rows="3"
+                    maxlength="1000"
+                ></textarea>
+                <label for="task-assignee">Assign To</label>
+
+                <select id="task-assignee">
+                <option value="">Assign to yourself</option>
+                </select>
+                <label for="task-priority">Priority</label>
+
+                <select id="task-priority" required>
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                </select>
+
+                <label for="task-due-date">Due Date</label>
+
+                <input
+                    type="date"
+                    id="task-due-date"
+                >
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        id="cancel-task"
+                        class="cancel-btn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="save-task"
+                        class="primary-btn"
+                    >
+                        Create Task
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+<!-- ADD TEAM MEMBER MODAL -->
+
+<div id="member-modal" class="modal-overlay hidden">
+
+    <div class="project-modal">
+
+        <div class="modal-header">
+            <div>
+                <span class="eyebrow">PROJECT TEAM</span>
+                <h2>Add Team Member</h2>
+                <p>Invite someone who already has a Planora account.</p>
+            </div>
+
+            <button
+                type="button"
+                id="close-member-modal"
+                class="modal-close"
+            >
+                &times;
+            </button>
+        </div>
+
+        <form id="member-form">
+
+            <label for="member-email">Member Email Address</label>
+
+            <input
+                type="email"
+                id="member-email"
+                placeholder="teammate@example.com"
+                required
+            >
+
+            <p id="member-message" class="auth-message"></p>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    id="cancel-member"
+                    class="cancel-btn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    id="save-member"
+                    class="primary-btn"
+                >
+                    Add Member
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+    <!-- ============================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ============================= -->
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
